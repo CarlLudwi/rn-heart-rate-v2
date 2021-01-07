@@ -1,0 +1,10 @@
+{
+  "auth": {
+    "rnheartrate05b85278": {
+      "service": "Cognito",
+      "providerPlugin": "awscloudformation",
+      "dependsOn": [],
+      "customAuth": false
+    }
+  }
+}
