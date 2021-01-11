@@ -1,0 +1,37 @@
+# this is an auto generated file. This will be overwritten
+mutation CreateHeartRate(
+  $input: CreateHeartRateInput!
+  $condition: ModelHeartRateConditionInput
+) {
+  createHeartRate(input: $input, condition: $condition) {
+    id
+    bpm
+    timestamp
+    createdAt
+    updatedAt
+  }
+}
+mutation UpdateHeartRate(
+  $input: UpdateHeartRateInput!
+  $condition: ModelHeartRateConditionInput
+) {
+  updateHeartRate(input: $input, condition: $condition) {
+    id
+    bpm
+    timestamp
+    createdAt
+    updatedAt
+  }
+}
+mutation DeleteHeartRate(
+  $input: DeleteHeartRateInput!
+  $condition: ModelHeartRateConditionInput
+) {
+  deleteHeartRate(input: $input, condition: $condition) {
+    id
+    bpm
+    timestamp
+    createdAt
+    updatedAt
+  }
+}

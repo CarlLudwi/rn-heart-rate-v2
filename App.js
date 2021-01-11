@@ -1,8 +1,11 @@
 import React, { Component } from 'react'
-import { View, StyleSheet, Text, } from 'react-native'
-import AnimatorNumber from 'react-native-animate-number'
 import Amplify from 'aws-amplify'
 import { AWSIoTProvider } from '@aws-amplify/pubsub' 
+import { createStackNavigator } from '@react-navigation/stack'
+import { NavigationContainer } from '@react-navigation/native'
+import HeartRate from './app/pages/HeartRatePage/heartRatePage'
+
+const Stack = createStackNavigator()
 
 Amplify.addPluggable(new AWSIoTProvider({
   aws_pubsub_region: 'ap-southeast-1',
@@ -11,67 +14,16 @@ Amplify.addPluggable(new AWSIoTProvider({
 
 export default class App extends Component {
 
-  state = {
-    value:{
-      message:0
-    }
-  }
-  
-  UNSAFE_componentWillMount(){
-    Amplify.PubSub.subscribe('ESP32-LilyGo').subscribe({
-      next: msg => {
-        this.setState(
-          this.state = msg
-        )
-      }
-    })
-  }
-
   render() {
-    
-    const message = this.state.value.message
-
     return (
-      <View style={styles.wrapper}>
-        <View style={{
-            flex: 1,
-            alignItems: 'center',
-            justifyContent: 'flex-end'
-          }} >
-          <Text style={styles.heartRateNumber}>
-            <AnimatorNumber value={message ? message : 0} countBy={2}/>
-          </Text>
-        </View>
-        <View style={styles.container}>
-          <Text style={styles.fontSettings}>BPM</Text>
-        </View>
-      </View>
+      <NavigationContainer>
+        <Stack.Navigator
+            screenOptions={{
+            headerShown: false
+          }}>
+            <Stack.Screen name="HeartRate" component={HeartRate} />
+        </Stack.Navigator>
+      </NavigationContainer>
     )
   }
 }
-
-const styles = StyleSheet.create({
-  wrapper: {
-    flex: 1,
-    padding: 20,
-    backgroundColor: '#C62828'
-  },
-  container: {
-    flex: 1,
-    alignItems: 'center'
-  },
-  fontSettings: {
-    fontFamily: 'segoe ui',
-    fontWeight: 'normal',
-    fontSize: 12,
-    color: '#FBFAFA',
-    alignItems: 'center'
-  },
-  heartRateNumber: {
-    fontFamily: 'segoe ui',
-    fontWeight: 'normal',
-    fontSize: 80,
-    color: '#FBFAFA',
-    alignItems: 'center'
-  }
-})

@@ -1,0 +1,28 @@
+# this is an auto generated file. This will be overwritten
+subscription OnCreateHeartRate {
+  onCreateHeartRate {
+    id
+    bpm
+    timestamp
+    createdAt
+    updatedAt
+  }
+}
+subscription OnUpdateHeartRate {
+  onUpdateHeartRate {
+    id
+    bpm
+    timestamp
+    createdAt
+    updatedAt
+  }
+}
+subscription OnDeleteHeartRate {
+  onDeleteHeartRate {
+    id
+    bpm
+    timestamp
+    createdAt
+    updatedAt
+  }
+}

@@ -1,12 +1,16 @@
 projects:
   rnheartrateapi:
-    schemaPath: ../../../../../../app/graphql/schema.json
+    schemaPath: amplify/backend/api/rnheartrateapi/build/schema.graphql
     includes:
-      - /app/graphql/**/*.graphql
+      - src/graphql/**/*.js
     excludes:
       - ./amplify/**
     extensions:
       amplify:
-        codeGenTarget: ''
+        codeGenTarget: javascript
         generatedFileName: ''
         docsFilePath: /app/graphql/com/amazonaws/amplify/generated/graphql
+        maxDepth: 2
+extensions:
+  amplify:
+    version: 3
