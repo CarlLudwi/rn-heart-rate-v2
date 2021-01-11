@@ -1,13 +1,13 @@
 type HeartRateDate @model {
   id: ID! 
-  date: [HeartRatesPerDate] @connection(name: "heartConnection", sortField: "id")
+  date: [HeartRatesPerDate] @connection(name: "heartConnection")
 }
 
 type HeartRatesPerDate @model {
   id: ID!
   bpm: Int!
   time: String!
-  perDateId: HeartRateDate @connection(name: "heartConnection", sortField: "time")
+  perDateId: HeartRateDate @connection(name: "heartConnection")
 }
 
 type Subscription {
