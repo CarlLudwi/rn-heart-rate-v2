@@ -20,3 +20,19 @@ export const customListHeartRateDates = /* GraphQL */ `
     }
   }
 `;
+
+export const customOnCreateHeartRateDate = /* GraphQL */ `
+  subscription OnCreateHeartRateDate {
+    onCreateHeartRateDate {
+      id
+      date {
+        items {
+          bpm
+          time
+        }
+      }
+      createdAt
+      updatedAt
+    }
+  }
+`;

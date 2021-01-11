@@ -1,11 +1,15 @@
 type HeartRateDate @model {
   id: ID! 
-  date: [HeartRatesPerDate] @connection(name: "heartConnection")
+  date: [HeartRatesPerDate] @connection(name: "heartConnection", sortField: "id")
 }
 
 type HeartRatesPerDate @model {
   id: ID!
   bpm: Int!
   time: String!
-  perDateId: HeartRateDate @connection(name: "heartConnection")
+  perDateId: HeartRateDate @connection(name: "heartConnection", sortField: "time")
+}
+
+type Subscription {
+  newOnHeartRatesPerDate : HeartRatesPerDate @aws_subscribe(mutations: ["createHeartRatesPerDate"])
 }

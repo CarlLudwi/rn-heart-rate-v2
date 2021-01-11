@@ -57,7 +57,7 @@ export default class HeartRate extends Component {
   }
 
   createHeartRate = async(bpm) => {
-    let date = new Date('2021-01-12T16:05:46.299Z')
+    let date = new Date()
     let dateID = date.toLocaleDateString()
     let time = date.getUTCHours() + ":" + date.getUTCMinutes()
     if(await this.checkDate(dateID)){

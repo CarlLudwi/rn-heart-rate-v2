@@ -15,12 +15,11 @@ export const historyStyles = StyleSheet.create({
     fontSize: 15
   },
   historyItemContainer: {
-    paddingHorizontal: 10,
-    paddingVertical: 0
+    paddingHorizontal: 15,
+    paddingBottom: 5
   },
   historyItem: {
     backgroundColor: colors.accent,
-    borderRadius: 3,
     marginVertical: 3,
     elevation: 5
   },

@@ -1,6 +1,22 @@
 /* eslint-disable */
 // this is an auto generated file. This will be overwritten
 
+export const newOnHeartRatesPerDate = /* GraphQL */ `
+  subscription NewOnHeartRatesPerDate {
+    newOnHeartRatesPerDate {
+      id
+      bpm
+      time
+      perDateId {
+        id
+        createdAt
+        updatedAt
+      }
+      createdAt
+      updatedAt
+    }
+  }
+`;
 export const onCreateHeartRateDate = /* GraphQL */ `
   subscription OnCreateHeartRateDate {
     onCreateHeartRateDate {
