@@ -8,8 +8,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.primaryColor
   },
   container: {
-    flex: 1,
-    alignItems: 'center'
+    flex: 3,
+    marginVertical: 10,
+    marginHorizontal: 5
   },
   fontSettings: {
     fontFamily: font.fontFamily,
@@ -18,16 +19,18 @@ export const styles = StyleSheet.create({
     color: font.fontColor,
     alignItems: 'center'
   },
-  heartRateNumber: {
+  chartContainer: {
+    elevation: 10,
+    borderRadius: 10,
+    marginHorizontal: 5,
+    paddingVertical: 10,
+    paddingHorizontal: 5,
+    backgroundColor: '#FFFFFF',
+    flex: 3
+  },
+  chartTitle: {
+    fontSize: 20,
     fontFamily: font.fontFamily,
-    fontWeight: 'normal',
-    fontSize: 80,
-    color: font.fontColor,
-    alignItems: 'center'
-  },
-  startButton: {
-    margin: 15,
-    elevation: 5,
-    backgroundColor: colors.primaryColor
-  },
+    fontWeight: 'bold'
+  }
 })

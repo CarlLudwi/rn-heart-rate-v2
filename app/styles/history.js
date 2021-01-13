@@ -1,17 +1,24 @@
 import { StyleSheet } from 'react-native'
+import { color } from 'react-native-reanimated'
 import { colors, font } from './variables'
 
 export const historyStyles = StyleSheet.create({
   historyContainer: {
-    backgroundColor: colors.secondaryColor
+    backgroundColor: colors.secondaryColor,
+    borderRadius: 10,
+    margin:5,
+    elevation: 5
   },
   history: {
+    borderColor: colors.secondaryColor,
+    borderWidth: 1,
     backgroundColor: colors.secondaryColor,
+    borderRadius: 10,
     paddingVertical: 5
   },
   historyTitle: {
     fontFamily: font.fontFamily,
-    color: font.fontColor,
+    color: font.fontAccent,
     fontSize: 15
   },
   historyItemContainer: {
@@ -19,14 +26,14 @@ export const historyStyles = StyleSheet.create({
     paddingBottom: 5
   },
   historyItem: {
-    backgroundColor: colors.accent,
+    backgroundColor: font.fontAccent,
     marginVertical: 3,
     elevation: 5
   },
   historyItemTitle: {
     fontFamily: font.fontFamily,
     fontSize: 15,
-    color: font.fontColor,
+    color: font.fontAccent,
     marginVertical: 5
   },
   historyItemTime: {
