@@ -3,11 +3,16 @@ import { color } from 'react-native-reanimated'
 import { colors, font } from './variables'
 
 export const historyStyles = StyleSheet.create({
+  historyWrapper: {
+    flex: 1
+  },
   historyContainer: {
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
     backgroundColor: colors.secondaryColor,
     borderRadius: 10,
-    margin:5,
-    elevation: 5
+    elevation: 15,
   },
   history: {
     borderColor: colors.secondaryColor,

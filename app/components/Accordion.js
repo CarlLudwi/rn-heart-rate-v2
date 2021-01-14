@@ -1,5 +1,5 @@
-import React, { Component, useEffect } from 'react'
-import { Text, View } from 'react-native'
+import React, { Component } from 'react'
+import { Text, View, ScrollView } from 'react-native'
 import { DarkTheme, List } from 'react-native-paper'
 import { historyStyles } from '../styles/history'
 import { API, graphqlOperation } from 'aws-amplify';
@@ -17,34 +17,30 @@ export class Accordion extends Component {
 
   async componentDidMount() {
     if(!this.state.isMounted){
-      try{
-        const heartRateData = await API.graphql(graphqlOperation(customListHeartRateDates))
-        console.log('asd')
-        this.setState({
-          heartRates: heartRateData.data.listHeartRateDates.items,
-          isMounted: true
-        })
-      } catch (err) {
-        console.log('Error fetching heart rates...', err)
-      }
+      this.setState({
+        isMounted: true
+      })
+      this.setHeartRates()
     }
     const subscriber = API.graphql(graphqlOperation(newOnHeartRatesPerDate)).subscribe({
       next: async() => {
-        try{
-          const heartRateData = await API.graphql(graphqlOperation(customListHeartRateDates))
-          console.log('heartRates : ', heartRateData.data.listHeartRateDates.items)
-          this.setState({
-            heartRates: heartRateData.data.listHeartRateDates.items
-          })
-        } catch (err) {
-          console.log('Error fetching heart rates...', err)
-        }
+        this.setHeartRates()
       },
       error: error => console.error('Fail to get subscribe heart rate ', error),
       close: () => console.log("Done")
     })
-    console.log('unsubscribe')
-    subscriber.unsubscribe()
+    return () => { subscriber.unsubscribe() }
+  }
+
+  async setHeartRates(){
+    try{
+      const heartRateData = await API.graphql(graphqlOperation(customListHeartRateDates))
+      this.setState({
+        heartRates: heartRateData.data.listHeartRateDates.items
+      })
+    } catch (err) {
+      console.log('Error fetching heart rates...', err)
+    }
   }
   
   checkDate = (date) => {
@@ -67,14 +63,14 @@ export class Accordion extends Component {
         <View style={historyStyles.historyItemContainer} key={index}>
           <Text style={historyStyles.historyItemTitle}>{this.checkDate(heartRate.id)}</Text>
           {
-            heartRate.date.items.map((detail, index) => {
+            heartRate.date.items.sort((a, b) => (a.time < b.time) ? 1 : -1).map((detail, index) => {
               return(
                 <List.Item key={index}
                   left={
                     props => <List.Icon {...props} icon="cards-heart" color={colors.accent}/>
                   }
                   right={
-                    props => <Text style={historyStyles.historyItemTime}>{detail.time}</Text>
+                    () => <Text style={historyStyles.historyItemTime}>{detail.time}</Text>
                   }
                   style={historyStyles.historyItem} 
                   titleStyle={historyStyles.historyItemBPM}
@@ -88,15 +84,15 @@ export class Accordion extends Component {
     }) 
     
     return (
-        <List.AccordionGroup>
-          <List.Accordion theme={DarkTheme} style={historyStyles.history} titleStyle={historyStyles.historyTitle} title="HISTORY" id="1">
-            <View style={{
-              paddingBottom: 50
-            }}>
-              {renderData}
-            </View>
-          </List.Accordion>
-        </List.AccordionGroup>
+      <List.AccordionGroup>
+        <List.Accordion theme={DarkTheme} style={historyStyles.history} titleStyle={historyStyles.historyTitle} title="HISTORY" id="1">
+          <View style={{
+            paddingBottom: 15
+          }}>
+            {renderData}
+          </View>
+        </List.Accordion>
+      </List.AccordionGroup>
       )
   }
 }

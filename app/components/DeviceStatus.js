@@ -7,8 +7,8 @@ export class DeviceStatus extends Component {
   render() {
     return (
       <Text style={deviceStatusStyles.deviceStatus}>
-        {/* {this.props.isDeviceReady ? this.props.clientID : 'No Device Connected'} */}
-        ESP32-LilyGo
+        {this.props.isDeviceReady ? this.props.clientID : 'No Device Connected'}
+        {/* ESP32-LilyGo */}
       </Text>
     )
   }

@@ -7,7 +7,6 @@ export const deviceStatusStyles = StyleSheet.create({
     fontFamily: font.fontFamily, 
     borderRadius: 10,   
     fontSize: 15,
-    // backgroundColor:'#A92222',
     backgroundColor: colors.accent, 
     padding: 15, 
     margin: 5,

@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 5,
     backgroundColor: '#FFFFFF',
-    flex: 3
+    flex: 2
   },
   chartTitle: {
     fontSize: 20,

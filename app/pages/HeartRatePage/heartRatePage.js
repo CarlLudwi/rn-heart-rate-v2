@@ -17,21 +17,25 @@ import { colors } from '../../styles/variables'
 export default class HeartRate extends Component {
 
   state = {
-    datas: [70, 85, 75],
+    datas:[0],
     value: {
       state:{
         reported:{
-          avg_bpm: 0
+          avg_bpm:0
         }
       }
     },
     clientID:'',
     isBeating:false,
-    isDeviceReady:true,
+    isDeviceReady:false,
     date:'',
+    heartRates:[],
     heartRateDates:[],
     heartRatesPerDates:[],
-    checkHeartRateDate:{}
+    checkHeartRateDate:{},
+    indicators:{
+      max:0, min:0, avg:0
+    }
   }
 
   async componentDidMount(){
@@ -64,7 +68,9 @@ export default class HeartRate extends Component {
   getHeartRate(){
     const subscribe = Amplify.PubSub.subscribe('$aws/things/ESP32-LilyGo/shadow/update').subscribe({
       next: msg => {
+        let heartRatesJoined = this.state.heartRates.concat(msg.value.state.reported.avg_bpm)
         this.setState({
+          heartRates: heartRatesJoined,
           value: msg.value,
           isBeating: true
         })
@@ -75,10 +81,13 @@ export default class HeartRate extends Component {
     setTimeout(
       () => {
         this.setState({
-          isBeating: false
+          isBeating: false,
+          datas: this.state.heartRates
         })
+        console.log(this.state.heartRates)
+        this.setIndicatorValues()
         subscribe.unsubscribe()      
-        this.createHeartRate(this.state.value.state.reported.avg_bpm)
+        this.createHeartRate(this.state.indicators.avg)
       }, 10000)
   }
 
@@ -107,7 +116,9 @@ export default class HeartRate extends Component {
   createHeartRate = async(bpm) => {
     let date = new Date()
     let dateID = date.toLocaleDateString()
-    let time = date.getUTCHours() + ":" + date.getUTCMinutes()
+    let time = ((date.getUTCHours() < 10) ? '0' : date.getUTCHours()) 
+                + ":" + 
+               ((date.getUTCMinutes() < 10) ? '0' : date.getUTCMinutes()) 
     if(await this.checkDate(dateID)){
       const heartRatesPerDate = { bpm, time, heartRatesPerDatePerDateIdId:dateID }
       try{
@@ -116,6 +127,7 @@ export default class HeartRate extends Component {
       } catch (err) {
         console.log('Error inserting heart rate at date ', dateID)
       }
+      this.resetValues()
     } else {
       await this.newHeartRateHeaderDate(bpm, dateID)
     }
@@ -128,6 +140,46 @@ export default class HeartRate extends Component {
       days  = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
   
     return days[date.getDay()]+', '+date.getDate()+' '+month[date.getMonth()]+' '+' '+date.getFullYear()
+  }
+
+  setIndicatorValues(){
+    let arr = this.state.heartRates
+    let max = arr[0]
+    let min = arr[0]
+    let sum = 0
+    arr.forEach(function(value){
+      if(value > max)
+        max = value
+      if(value < min)
+        min = value
+      sum += value;
+    })
+    let avg = (sum!==0) ? Math.floor(sum/arr.length) : 0
+    this.setState({
+      indicators: {
+        max: max,
+        min: min,
+        avg: avg
+      }
+    })
+  }
+
+  resetValues(){
+    let resetArr = []
+    let resetDatas = [0]
+    let resetVal = 0
+    setTimeout(() => {
+      this.setState({
+        heartRates: resetArr,
+        indicators:{
+          max: resetVal, min: resetVal, avg: resetVal
+        },
+        value:{state:{reported:{
+          avg_bpm: resetVal
+        }}},
+        datas: resetDatas
+      })
+    }, 5000);
   }
 
   render() {
@@ -153,6 +205,7 @@ export default class HeartRate extends Component {
     };
 
     const screenWidth = Dimensions.get("window").width - 20;
+    const screenHeight = Dimensions.get("window").height - 100;
 
     return (
       <>
@@ -195,21 +248,21 @@ export default class HeartRate extends Component {
               <View style={{flexDirection: 'row', justifyContent:'space-around'}}>
                 <View style={heartRateSectionStyles.categoryContainer}>
                   <Text style={heartRateSectionStyles.heartRateNumber}>
-                    <AnimatorNumber value={85} countBy={2}/>
+                    <AnimatorNumber value={this.state.indicators.max} countBy={2}/>
                     <Text style={heartRateSectionStyles.categoryFont}>BPM</Text>
                   </Text>
                   <Text style={heartRateSectionStyles.categoryFont}>Maximum BPM</Text>
                 </View>
                 <View style={heartRateSectionStyles.categoryContainer}>
                   <Text style={heartRateSectionStyles.heartRateNumber}>
-                    <AnimatorNumber value={70} countBy={2}/>
+                    <AnimatorNumber value={this.state.indicators.min} countBy={2}/>
                     <Text style={heartRateSectionStyles.categoryFont}>BPM</Text>
                   </Text>
                   <Text style={heartRateSectionStyles.categoryFont}>Minimum BPM</Text>
                 </View>
                 <View style={heartRateSectionStyles.categoryContainer}>
                   <Text style={heartRateSectionStyles.heartRateNumber}>
-                    <AnimatorNumber value={78} countBy={2}/>
+                    <AnimatorNumber value={this.state.indicators.avg} countBy={2}/>
                     <Text style={heartRateSectionStyles.categoryFont}>BPM</Text>
                   </Text>
                   <Text style={heartRateSectionStyles.categoryFont}>Average BPM</Text>
@@ -219,7 +272,7 @@ export default class HeartRate extends Component {
             <View style={heartRateSectionStyles.measuringWrapper}>
               <View style={heartRateSectionStyles.measuringContainer}>
                 <Text style={heartRateSectionStyles.heartRateNumberEstimation}>
-                  <AnimatorNumber value={75} countBy={2}/>
+                  <AnimatorNumber value={avgBpm ? avgBpm : 0} countBy={2}/>
                 </Text>
                 <Text style={heartRateSectionStyles.categoryFont}>BPM</Text>
               </View>
@@ -227,11 +280,11 @@ export default class HeartRate extends Component {
                 {buttonState}
               </View>
             </View>
-          </View>
-          <View style={historyStyles.historyContainer}>
-            <ScrollView>
-              <Accordion/>
-            </ScrollView>
+            <View style={historyStyles.historyWrapper}>
+              <ScrollView style={[historyStyles.historyContainer, {maxHeight: screenHeight}]}>
+                <Accordion/>
+              </ScrollView>
+            </View>
           </View>
         </View>
       </>
