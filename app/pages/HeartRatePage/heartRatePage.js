@@ -9,8 +9,8 @@ import { historyStyles } from '../../styles/history'
 import { heartRateSectionStyles } from '../../styles/heartRateSection'
 import { createHeartRateDate, createHeartRatesPerDate } from '../../graphql/com/amazonaws/amplify/generated/graphql/mutations'
 import { getHeartRateDate } from '../../graphql/com/amazonaws/amplify/generated/graphql/queries'
-import { LineChart } from "react-native-chart-kit";
-import { Dimensions } from "react-native";
+import { LineChart } from "react-native-chart-kit"
+import { Dimensions } from "react-native"
 import { Icon } from 'react-native-elements'
 import { colors } from '../../styles/variables'
 
@@ -152,7 +152,7 @@ export default class HeartRate extends Component {
         max = value
       if(value < min)
         min = value
-      sum += value;
+      sum += value
     })
     let avg = (sum!==0) ? Math.floor(sum/arr.length) : 0
     this.setState({
@@ -179,7 +179,7 @@ export default class HeartRate extends Component {
         }}},
         datas: resetDatas
       })
-    }, 5000);
+    }, 5000)
   }
 
   render() {
@@ -187,13 +187,12 @@ export default class HeartRate extends Component {
     const avgBpm = this.state.value.state.reported.avg_bpm
 
     let buttonState = ''
-    if(this.state.isDeviceReady){
-      buttonState = 
-      <Icon raised size={70} name='heartbeat' type='font-awesome' color={colors.accent} onPress={async() => this.getHeartRate()} />
-    } else {
-      buttonState = 
-      <Icon disabled raised size={70} name='heartbeat' type='font-awesome' color={colors.accent} />
-    }
+    console.log(this.state.isBeating)
+    if(this.state.isDeviceReady && !this.state.isBeating)
+      buttonState = <Icon raised size={70} name='heartbeat' type='font-awesome' color={colors.accent} onPress={async() => this.getHeartRate()} />
+    else
+      buttonState = <Icon disabled raised size={70} name='heartbeat' type='font-awesome' color={colors.accent} />
+    
 
     const chartConfig = {
       backgroundGradientFrom: "#FFFFFF",
@@ -202,10 +201,10 @@ export default class HeartRate extends Component {
       backgroundGradientToOpacity: 0,
       color: (opacity = 1) => `rgba(198, 40, 40, ${opacity})`,
       labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-    };
+    }
 
-    const screenWidth = Dimensions.get("window").width - 20;
-    const screenHeight = Dimensions.get("window").height - 100;
+    const screenWidth = Dimensions.get("window").width - 20
+    const screenHeight = Dimensions.get("window").height - 100
 
     return (
       <>

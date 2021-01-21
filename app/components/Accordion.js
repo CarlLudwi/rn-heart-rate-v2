@@ -21,15 +21,16 @@ export class Accordion extends Component {
         isMounted: true
       })
       this.setHeartRates()
+    } else {
+      const subscriber = API.graphql(graphqlOperation(newOnHeartRatesPerDate)).subscribe({
+        next: async() => {
+          this.setHeartRates()
+        },
+        error: error => console.error('Fail to get subscribe heart rate ', error),
+        close: () => console.log("Done")
+      })
+      return () => { subscriber.unsubscribe() }
     }
-    const subscriber = API.graphql(graphqlOperation(newOnHeartRatesPerDate)).subscribe({
-      next: async() => {
-        this.setHeartRates()
-      },
-      error: error => console.error('Fail to get subscribe heart rate ', error),
-      close: () => console.log("Done")
-    })
-    return () => { subscriber.unsubscribe() }
   }
 
   async setHeartRates(){
