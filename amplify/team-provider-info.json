@@ -16,5 +16,23 @@
         "rnheartrate05b85278": {}
       }
     }
+  },
+  "newdev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-rnheartrate-newdev-191406-authRole",
+      "UnauthRoleArn": "arn:aws:iam::031921726563:role/amplify-rnheartrate-newdev-191406-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::031921726563:role/amplify-rnheartrate-newdev-191406-authRole",
+      "Region": "ap-southeast-1",
+      "DeploymentBucketName": "amplify-rnheartrate-newdev-191406-deployment",
+      "UnauthRoleName": "amplify-rnheartrate-newdev-191406-unauthRole",
+      "StackName": "amplify-rnheartrate-newdev-191406",
+      "StackId": "arn:aws:cloudformation:ap-southeast-1:031921726563:stack/amplify-rnheartrate-newdev-191406/578f5690-d353-11eb-a077-025abbc9e760",
+      "AmplifyAppId": "d1425d3cfmlgen"
+    },
+    "categories": {
+      "auth": {
+        "rnheartrate05b85278": {}
+      }
+    }
   }
 }

@@ -38,6 +38,8 @@ export default class HeartRate extends Component {
     }
   }
 
+  pubSubSubscription
+
   async componentDidMount(){
     Amplify.PubSub.subscribe(
       [
@@ -66,7 +68,7 @@ export default class HeartRate extends Component {
   }
 
   getHeartRate(){
-    const subscribe = Amplify.PubSub.subscribe('$aws/things/ESP32-LilyGo/shadow/update').subscribe({
+    this.pubSubSubscription = Amplify.PubSub.subscribe('$aws/things/ESP32-LilyGo/shadow/name/RawData/update').subscribe({
       next: msg => {
         let heartRatesJoined = this.state.heartRates.concat(msg.value.state.reported.avg_bpm)
         this.setState({
@@ -78,18 +80,32 @@ export default class HeartRate extends Component {
       error: error => console.error('Fail to get heart rate ', error),
       close: () => console.log("Done")
     })
-    setTimeout(
-      () => {
-        this.setState({
-          isBeating: false,
-          datas: this.state.heartRates
-        })
-        console.log(this.state.heartRates)
-        this.setIndicatorValues()
-        subscribe.unsubscribe()      
-        this.createHeartRate(this.state.indicators.avg)
-      }, 10000)
+    // setTimeout(
+    //   () => {
+    //     this.setState({
+    //       isBeating: false,
+    //       datas: this.state.heartRates
+    //     })
+    //     console.log(this.state.heartRates)
+    //     this.setIndicatorValues()
+    //     subscribe.unsubscribe()      
+    //     // this.createHeartRate(this.state.indicators.avg)
+    //   }, 10000)
   }
+
+  stopHeartRate() {
+    if(this.pubSubSubscription){
+      this.setState({
+        isBeating: false,
+        datas: this.state.heartRates
+      })
+      console.log(this.state.heartRates)
+      this.setIndicatorValues()
+      this.pubSubSubscription.unsubscribe()      
+      this.pubSubSubscription = null
+      // this.createHeartRate(this.state.indicators.avg)
+    }
+   }
 
   checkDate = async(dateID) => {
     try {
@@ -116,9 +132,9 @@ export default class HeartRate extends Component {
   createHeartRate = async(bpm) => {
     let date = new Date()
     let dateID = date.toLocaleDateString()
-    let time = ((date.getUTCHours() < 10) ? '0' : date.getUTCHours()) 
+    let time = ((date.getUTCHours() < 10) ? '0' + date.getUTCHours() : date.getUTCHours()) 
                 + ":" + 
-               ((date.getUTCMinutes() < 10) ? '0' : date.getUTCMinutes()) 
+               ((date.getUTCMinutes() < 10) ? '0' + date.getUTCMinutes() : date.getUTCMinutes()) 
     if(await this.checkDate(dateID)){
       const heartRatesPerDate = { bpm, time, heartRatesPerDatePerDateIdId:dateID }
       try{
@@ -187,11 +203,12 @@ export default class HeartRate extends Component {
     const avgBpm = this.state.value.state.reported.avg_bpm
 
     let buttonState = ''
-    console.log(this.state.isBeating)
-    if(this.state.isDeviceReady && !this.state.isBeating)
+    if(
+      // this.state.isDeviceReady && 
+      !this.state.isBeating)
       buttonState = <Icon raised size={70} name='heartbeat' type='font-awesome' color={colors.accent} onPress={async() => this.getHeartRate()} />
-    else
-      buttonState = <Icon disabled raised size={70} name='heartbeat' type='font-awesome' color={colors.accent} />
+      else
+      buttonState = <Icon raised size={70} name='remove' type='material-design' color={colors.accent} onPress={async() => this.stopHeartRate()}/>
     
 
     const chartConfig = {
